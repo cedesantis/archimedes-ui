@@ -1,0 +1,19 @@
+<div class="app-shell">
+  <app-workspace-sidebar />
+
+  <main class="main-panel">
+    <app-workspace-header />
+    <section class="chat-layout" aria-label="Data assistant">
+      <app-chat-welcome />
+      <app-dataset-overview />
+      <app-chat-conversation
+        [messages]="messages()"
+        [suggestions]="suggestions"
+        [showSuggestions]="messages().length === 1"
+        (suggestionSelected)="ask($event)"
+      />
+      <app-question-composer [disabled]="isAsking()" (questionSubmitted)="ask($event)" />
+      <p class="disclaimer">Your prompts go to the backend agent, which uses its configured model and MCP tools.</p>
+    </section>
+  </main>
+</div>

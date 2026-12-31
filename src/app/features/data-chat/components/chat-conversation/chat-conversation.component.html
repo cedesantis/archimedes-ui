@@ -1,0 +1,90 @@
+<div class="conversation" aria-live="polite" aria-relevant="additions">
+  @for (message of messages; track $index) {
+    <article class="message" [class.user-message]="message.role === 'user'">
+      @if (message.role === 'assistant') {
+        <div class="assistant-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 3.5 20.5 19h-17L12 3.5Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+            <path
+              d="m9 14.5 3-5 3 5m-4.5-1h3"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      }
+      <div class="message-content">
+        @if (message.role === 'assistant') {
+          <div class="message-author">Archimedes <span>·</span> just now</div>
+        }
+        <div class="message-bubble">
+          @if (message.title) {
+            <strong class="answer-title">{{ message.title }}</strong>
+          }
+          @if (message.pending) {
+            <div class="answer-pending" role="status">
+              <span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>{{ message.text }}</span>
+            </div>
+          } @else if (message.text) {
+            <p class="answer-text">{{ message.text }}</p>
+          }
+          @if (message.rows?.length) {
+            <div class="answer-rows">
+              @for (row of message.rows; track row.label) {
+                <div class="answer-row">
+                  <span>{{ row.label }}</span
+                  ><strong>{{ row.value }}</strong>
+                </div>
+              }
+            </div>
+          }
+          @if (message.table) {
+            <div class="answer-table-wrap">
+              <table class="answer-table" aria-label="Agent data results">
+                <thead>
+                  <tr>
+                    @for (header of message.table.headers; track $index) {
+                      <th scope="col">{{ header }}</th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of message.table.rows; track $index) {
+                    <tr>
+                      @for (cell of row; track $index) {
+                        <td>{{ cell }}</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+          @if (message.note) {
+            <div class="answer-note">{{ message.note }}</div>
+          }
+        </div>
+      </div>
+    </article>
+  }
+</div>
+
+@if (showSuggestions) {
+  <div class="suggestions">
+    <span class="suggestions-label">TRY ASKING</span>
+    <div class="suggestion-list">
+      @for (suggestion of suggestions; track suggestion) {
+        <button class="suggestion-chip" type="button" (click)="suggestionSelected.emit(suggestion)">
+          <span aria-hidden="true">↗</span>{{ suggestion }}
+        </button>
+      }
+    </div>
+  </div>
+}
