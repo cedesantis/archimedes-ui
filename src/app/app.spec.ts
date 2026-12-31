@@ -45,7 +45,7 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(fixture.componentInstance).toBeTruthy();
-    expect(compiled.querySelector('h1')?.textContent).toContain('Good morning, Alex');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Good morning, Chris');
     expect(compiled.textContent).toContain('Agent API');
     expect(compiled.textContent).toContain('POST /api/agent/chat');
     expect(compiled.querySelector<HTMLTextAreaElement>('#question-input')?.disabled).toBe(false);
