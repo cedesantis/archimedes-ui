@@ -54,6 +54,12 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Agent chat API
+
+The chat posts each prompt as `{"prompt":"..."}` to `/api/agent/chat` and expects a JSON response shaped like `{"answer":"..."}`. It asks the agent to answer concisely and use Markdown tables for multiple records, then renders those tables as HTML. A pending indicator is shown while the backend agent uses its configured Ollama model (Qwen 2.5 3B) and invokes MCP tools server-side; the browser does not connect to MCP or Ollama directly.
+
+When running `npm start`, Angular's dev proxy forwards `/api/**` to `http://localhost:5003`. Keep the backend running before asking a question. In production, configure a same-origin reverse proxy for `/api/agent/chat`. This UI expects a single JSON response, not a stream, so model inference and MCP tool latency are controlled by the backend.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
